@@ -14,16 +14,28 @@ A small, reproducible SQL practice project demonstrating **time-series analytics
 - How `COALESCE` prevents NULLs from breaking metrics
 - How late-arriving records change historical metrics (and why backfills matter)
 
-## Quick demo (expected output)
-Running `sql/03_running.sql` prints something like:
+## Quick demo
 
+**First-time setup (required once):**
+```bash
+sqlite3 practice.db < sql/01_data.sql
 ```
-order_date  daily_revenue  running_revenue
-2025-12-25  300.0          300.0
-2025-12-26  150.0          450.0
-2025-12-27  0              450.0
-2025-12-28  0              450.0
+
+### Demo 1 — Running total
+```bash
+sqlite3 practice.db < sql/03_running.sql
 ```
+
+![Running total](assets/running.png)
+
+### Demo 2 — Rolling 7-day
+```bash
+sqlite3 practice.db < sql/05_rolling_7d.sql
+```
+
+![Rolling 7-day](assets/rolling_7d.png)
+
+> Tip: After you’ve run `sql/01_data.sql` once, you can re-run `03` and `05` anytime without reloading data.
 
 ## Requirements
 - macOS Terminal
